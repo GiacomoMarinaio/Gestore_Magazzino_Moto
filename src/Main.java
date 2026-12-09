@@ -1,15 +1,33 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.ArrayList;
+import java.util.List;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+    public static void main(String[] args) throws InterruptedException {
+        GestoreMagazzino gestore = new GestoreMagazzino();
+
+        String[] nomi = {"Mario", "Luca", "Anna"};
+        String[] modelli = {"Ducati Monster", "Yamaha R6", "Honda CB500", "Vespa GTS"};
+        List<Thread> thread = new ArrayList<>();
+        int totale = 0;
+
+        for (String nome : nomi) {
+            List<Moto> moto = new ArrayList<>();
+            for (int i = 0; i < 2; i++) {
+                moto.add(new Moto("T" + (100 + totale), modelli[totale % modelli.length], nome));
+                totale++;
+            }
+            thread.add(new Thread(new Cliente(nome, moto, gestore), "Cliente-" + nome));
         }
+
+        Thread meccanico = new Thread(new Meccanico("IT12345678901", gestore, totale), "Meccanico");
+
+        meccanico.start();
+        thread.forEach(Thread::start);
+
+        for (Thread t : thread) t.join();
+        meccanico.join();
+
+        System.out.println("\n=== STORICO MOTO RIPARATE ===");
+        gestore.getStorico().forEach(m -> System.out.println(" - " + m));
     }
 }
