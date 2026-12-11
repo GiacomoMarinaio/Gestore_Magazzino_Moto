@@ -1,4 +1,3 @@
-/** Risorsa condivisa: la moto da riparare. */
 public class Moto {
     private final String targa;
     private final String modello;

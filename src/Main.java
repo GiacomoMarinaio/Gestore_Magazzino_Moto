@@ -27,7 +27,7 @@ public class Main {
         for (Thread t : thread) t.join();
         meccanico.join();
 
-        System.out.println("\n=== STORICO MOTO RIPARATE ===");
+        System.out.println("=== STORICO MOTO RIPARATE ===");
         gestore.getStorico().forEach(m -> System.out.println(" - " + m));
     }
 }

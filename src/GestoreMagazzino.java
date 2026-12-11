@@ -6,7 +6,6 @@ public class GestoreMagazzino {
     private Moto motoCorrente = null;
     private boolean libero = true;
 
-    /** Chiamato dai clienti: attende che il magazzino sia libero, poi deposita la moto. */
     public synchronized void addMoto(Moto m) throws InterruptedException {
         while (!libero) {
             wait();
@@ -17,7 +16,6 @@ public class GestoreMagazzino {
         notifyAll();
     }
 
-    /** Chiamato dal meccanico: attende una moto, la ripara, poi libera il magazzino. */
     public synchronized void riparaMoto(String nomeMeccanico) throws InterruptedException {
         while (libero) {
             wait();
